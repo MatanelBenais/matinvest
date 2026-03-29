@@ -26,17 +26,9 @@ const HeroSection = () => {
               יצרתי הדרכה קצרה שמסבירה בצורה פשוטה וברורה איך שוק ההון עובד,
               ואיך אפשר להתחיל להשקיע גם בלי ניסיון קודם.
             </p>
-            <div className="flex flex-col items-center md:items-start gap-3">
-              <button
-                onClick={scrollToVideo}
-                className="bg-accent text-accent-foreground px-8 py-4 rounded-lg text-lg font-semibold hover:opacity-90 transition-opacity shadow-md"
-              >
-                לצפייה בהדרכה
-              </button>
-              <span className="text-sm text-muted-foreground">
+            <span className="text-sm text-muted-foreground">
                 ההדרכה חינמית ולוקחת כמה דקות בלבד
-              </span>
-            </div>
+            </span>
           </motion.div>
 
           {/* Image */}
