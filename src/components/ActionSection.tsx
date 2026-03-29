@@ -14,23 +14,21 @@ const ActionSection = () => {
             רוצים להתחיל להשקיע?
           </h2>
           <p className="text-muted-foreground text-lg leading-relaxed mb-8">
-            אפשר לפתוח חשבון מסחר עצמאי דרך בית ההשקעות IBI בצורה פשוטה,
-            <br />
-            עם אפליקציה נוחה שמתאימה גם למי שמתחיל מאפס.
+            פתחו חשבון מסחר עצמאי בקלות דרך בית ההשקעות IBI ותקבלו הטבות שוות במיוחד
           </p>
 
           <ul className="space-y-3 text-foreground text-base mb-10 inline-block text-right">
             <li className="flex items-center gap-3">
               <span className="text-accent font-bold text-xl">✓</span>
-              <span>300₪ מתנה למצטרפים</span>
+              <span>300₪ מתנת הצטרפות</span>
             </li>
             <li className="flex items-center gap-3">
               <span className="text-accent font-bold text-xl">✓</span>
-              <span>פטור מדמי ניהול לתקופה</span>
+              <span>פטור מדמי ניהול לשנתיים</span>
             </li>
             <li className="flex items-center gap-3">
               <span className="text-accent font-bold text-xl">✓</span>
-              <span>קורס מסחר מקצועי ללא עלות</span>
+              <span>קורס מסחר מקצועי </span>
             </li>
           </ul>
 
@@ -41,7 +39,7 @@ const ActionSection = () => {
               rel="noopener noreferrer"
               className="inline-block bg-accent text-accent-foreground px-8 py-4 rounded-lg text-lg font-semibold hover:opacity-90 transition-opacity shadow-md"
             >
-              פתיחת חשבון מסחר
+              לחצו לפתיחת חשבון
             </a>
           </div>
         </motion.div>
