@@ -47,7 +47,7 @@ const HeroSection = () => {
             transition={{ duration: 0.7 }}
           >
             <img
-              src={heroPerson}
+              src="/lovable-uploads/1642ce01-8467-435e-b36a-9b908b34f50c/lovable_image-1.png"
               alt="מדריך השקעות"
               className="w-72 md:w-96 max-w-full object-contain"
             />
