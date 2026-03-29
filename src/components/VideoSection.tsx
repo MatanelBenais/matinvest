@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 
 const VideoSection = () => {
   return (
-    <section id="video-section" className="py-20 bg-card">
+    <section id="video-section" className="py-16 md:py-20 bg-card">
       <div className="container max-w-3xl">
         <motion.div
           className="text-center mb-10"
@@ -14,13 +14,13 @@ const VideoSection = () => {
           <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">
             ההדרכה המלאה
           </h2>
-          <p className="text-muted-foreground text-lg leading-relaxed">
-            בהדרכה אני מסביר בצורה פשוטה:
+          <p className="text-muted-foreground text-lg leading-relaxed mb-4">
+            בהדרכה אדבר על:
           </p>
-          <ul className="mt-4 space-y-2 text-muted-foreground text-base">
-            <li>✓ מה היא אסטרטגיה מנצחת</li>
+          <ul className="space-y-2 text-muted-foreground text-base" role="list">
+            <li>✓ מה זה מניה, מדד וקרנות</li>
             <li>✓ הבדלים בין אפיקי השקעה</li>
-            <li>✓ איך מתחילים להשקיע בפועל</li>
+            <li>✓ מה היא אסטרטגיה מנצחת</li>
           </ul>
         </motion.div>
 
@@ -38,6 +38,7 @@ const VideoSection = () => {
             title="הדרכה להשקעות למתחילים"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowFullScreen
+            loading="lazy"
           />
         </motion.div>
       </div>

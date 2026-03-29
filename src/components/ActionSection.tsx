@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 
 const ActionSection = () => {
   return (
-    <section className="py-20 bg-card">
+    <section className="py-16 md:py-20 bg-background">
       <div className="container max-w-2xl text-center">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -17,18 +17,18 @@ const ActionSection = () => {
             פתחו חשבון מסחר עצמאי בקלות דרך בית ההשקעות IBI ותקבלו הטבות שוות במיוחד
           </p>
 
-          <ul className="space-y-3 text-foreground text-base mb-10 inline-block text-right">
+          <ul className="space-y-3 text-foreground text-base mb-10 inline-block text-right" role="list">
             <li className="flex items-center gap-3">
-              <span className="text-accent font-bold text-xl">✓</span>
-              <span>300₪ מתנת הצטרפות</span>
+              <span className="text-accent font-bold text-xl" aria-hidden="true">✓</span>
+              <span>300₪ מתנה למצטרפים</span>
             </li>
             <li className="flex items-center gap-3">
-              <span className="text-accent font-bold text-xl">✓</span>
+              <span className="text-accent font-bold text-xl" aria-hidden="true">✓</span>
               <span>פטור מדמי ניהול לשנתיים</span>
             </li>
             <li className="flex items-center gap-3">
-              <span className="text-accent font-bold text-xl">✓</span>
-              <span>קורס מסחר מקצועי </span>
+              <span className="text-accent font-bold text-xl" aria-hidden="true">✓</span>
+              <span>קורס מסחר מקצועי</span>
             </li>
           </ul>
 
@@ -38,8 +38,9 @@ const ActionSection = () => {
               target="_blank"
               rel="noopener noreferrer"
               className="inline-block bg-accent text-accent-foreground px-8 py-4 rounded-lg text-lg font-semibold hover:opacity-90 transition-opacity shadow-md"
+              aria-label="פתיחת חשבון מסחר באתר IBI"
             >
-              לחצו לפתיחת חשבון
+              פתיחת חשבון מסחר
             </a>
           </div>
         </motion.div>

@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 
 const ClosingSection = () => {
   return (
-    <section className="py-16 bg-card">
+    <section className="py-16 bg-background">
       <div className="container max-w-2xl text-center">
         <motion.p
           className="text-lg md:text-xl text-muted-foreground leading-relaxed"
