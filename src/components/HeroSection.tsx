@@ -19,7 +19,7 @@ const HeroSection = () => {
             כדי שתתחילו להשקיע עוד היום!
           </p>
           <span className="text-sm text-muted-foreground">
-            ההדרכה חינמית ולוקחת כמה דקות בלבד
+            &nbsp;
           </span>
         </motion.div>
       </div>
