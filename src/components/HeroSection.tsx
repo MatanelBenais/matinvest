@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import heroPerson from "@/assets/hero-person.png";
+
 
 const HeroSection = () => {
   const scrollToVideo = () => {
