@@ -23,8 +23,7 @@ const HeroSection = () => {
               כדי להתחיל להשקיע
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground mb-8 leading-relaxed max-w-lg mx-auto md:mx-0 md:me-0">
-              יצרתי הדרכה קצרה שמסבירה בצורה פשוטה וברורה איך שוק ההון עובד,
-              ואיך אפשר להתחיל להשקיע גם בלי ניסיון קודם.
+              צפו עכשיו בהדרכה שלי שמסבירה הכל מאפס בצורה ברורה ופשוטה כדי שתתחילו להשקיע עוד היום!
             </p>
             <span className="text-sm text-muted-foreground">
                 ההדרכה חינמית ולוקחת כמה דקות בלבד

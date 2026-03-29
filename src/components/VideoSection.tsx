@@ -18,8 +18,8 @@ const VideoSection = () => {
             בהדרכה אני מסביר בצורה פשוטה:
           </p>
           <ul className="mt-4 space-y-2 text-muted-foreground text-base">
-            <li>✓ מה זה מניה, מדד וקרנות</li>
-            <li>✓ מה ההבדל בין בנק לבית השקעות</li>
+            <li>✓ מה היא אסטרטגיה מנצחת</li>
+            <li>✓ הבדלים בין אפיקי השקעה</li>
             <li>✓ איך מתחילים להשקיע בפועל</li>
           </ul>
         </motion.div>

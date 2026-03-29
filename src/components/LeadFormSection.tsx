@@ -46,7 +46,7 @@ const LeadFormSection = () => {
           transition={{ duration: 0.6 }}
         >
           <h2 className="text-2xl font-bold text-foreground mb-3 text-center">
-            צריכים עזרה להתחיל?
+            צריכים עזרה בהתחלה?
           </h2>
           <p className="text-muted-foreground text-center mb-8 leading-relaxed">
             אם יש לכם שאלות או שאתם רוצים עזרה בפתיחת החשבון,
@@ -80,7 +80,7 @@ const LeadFormSection = () => {
               {loading ? "שולח..." : "שלח פרטים"}
             </button>
             <p className="text-xs text-muted-foreground text-center">
-              ללא התחייבות
+              ​
             </p>
           </form>
         </motion.div>
