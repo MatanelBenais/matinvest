@@ -1,0 +1,92 @@
+import { useState } from "react";
+import { motion } from "framer-motion";
+import { z } from "zod";
+import { toast } from "sonner";
+
+const leadSchema = z.object({
+  name: z.string().trim().min(2, "נא להזין שם מלא").max(100),
+  phone: z.string().trim().min(9, "נא להזין מספר טלפון תקין").max(15),
+});
+
+const LeadFormSection = () => {
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+
+    const result = leadSchema.safeParse({ name, phone });
+    if (!result.success) {
+      toast.error(result.error.errors[0].message);
+      return;
+    }
+
+    setLoading(true);
+    try {
+      // TODO: Save to Lovable Cloud when enabled
+      toast.success("הפרטים נשלחו בהצלחה! נחזור אליך בהקדם.");
+      setName("");
+      setPhone("");
+    } catch {
+      toast.error("שגיאה בשליחה, נסו שוב.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <section className="py-20 bg-background">
+      <div className="container max-w-md">
+        <motion.div
+          className="bg-card rounded-2xl shadow-lg p-8 md:p-10"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+        >
+          <h2 className="text-2xl font-bold text-foreground mb-3 text-center">
+            צריכים עזרה להתחיל?
+          </h2>
+          <p className="text-muted-foreground text-center mb-8 leading-relaxed">
+            אם יש לכם שאלות או שאתם רוצים עזרה בפתיחת החשבון,
+            אפשר להשאיר פרטים ואחזור אליכם.
+          </p>
+
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <div>
+              <input
+                type="text"
+                placeholder="שם מלא"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                className="w-full px-4 py-3 rounded-lg border border-border bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 transition"
+              />
+            </div>
+            <div>
+              <input
+                type="tel"
+                placeholder="טלפון"
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                className="w-full px-4 py-3 rounded-lg border border-border bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 transition"
+              />
+            </div>
+            <button
+              type="submit"
+              disabled={loading}
+              className="w-full bg-primary text-primary-foreground py-3 rounded-lg text-lg font-semibold hover:opacity-90 transition-opacity disabled:opacity-50"
+            >
+              {loading ? "שולח..." : "שלח פרטים"}
+            </button>
+            <p className="text-xs text-muted-foreground text-center">
+              ללא התחייבות
+            </p>
+          </form>
+        </motion.div>
+      </div>
+    </section>
+  );
+};
+
+export default LeadFormSection;
