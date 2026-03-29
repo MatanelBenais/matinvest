@@ -12,7 +12,7 @@ const VideoSection = () => {
           transition={{ duration: 0.6 }}
         >
           <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">
-            ההדרכה המלאה
+            ​
           </h2>
           <p className="text-muted-foreground text-lg leading-relaxed mb-4">
             בהדרכה אדבר על:
