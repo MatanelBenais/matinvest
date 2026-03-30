@@ -55,7 +55,6 @@ const ActionSection = () => {
               </Tooltip>
             </TooltipProvider>
           </p>
-          </p>
         </motion.div>
 
         <div className="grid sm:grid-cols-3 gap-6 mb-10">
