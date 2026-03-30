@@ -20,7 +20,7 @@ const VideoSection = () => {
           transition={{ duration: 0.6 }}
         >
           <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-6">
-            בהדרכה נלמד:
+            בהדרכה אדבר על:
           </h2>
           <ul className="space-y-3 text-right max-w-md mx-auto" role="list">
             {learningPoints.map((point, i) => (
@@ -38,7 +38,7 @@ const VideoSection = () => {
             ))}
           </ul>
           <p className="text-muted-foreground mt-6 text-base">
-            כל מה שצריך לדעת בדקות ספורות
+            ​
           </p>
         </motion.div>
 
