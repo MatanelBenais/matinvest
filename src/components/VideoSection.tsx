@@ -52,9 +52,9 @@ const VideoSection = () => {
         >
           <iframe
             className="absolute inset-0 w-full h-full"
-            src="https://www.youtube.com/embed/BnLvXj7gbgA"
+            src="https://player.vimeo.com/video/1178580898"
             title="הדרכה להשקעות למתחילים"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allow="autoplay; fullscreen; picture-in-picture"
             allowFullScreen
             loading="lazy"
           />
