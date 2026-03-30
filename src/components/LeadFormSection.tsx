@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { z } from "zod";
 import { toast } from "sonner";
 import { MessageCircle } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
 
 const leadSchema = z.object({
   name: z.string().trim().min(2, "נא להזין שם מלא").max(100),
@@ -25,6 +26,11 @@ const LeadFormSection = () => {
 
     setLoading(true);
     try {
+      const { error } = await supabase.from("leads").insert({
+        name: result.data.name,
+        phone: result.data.phone,
+      });
+      if (error) throw error;
       toast.success("הפרטים נשלחו בהצלחה! נחזור אליך בהקדם.");
       setName("");
       setPhone("");
