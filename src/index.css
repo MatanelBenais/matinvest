@@ -62,19 +62,45 @@
     line-height: 1.7;
   }
 
-  /* Accessibility mode */
-  body.a11y-mode {
-    font-size: 120%;
-    line-height: 2;
-    letter-spacing: 0.02em;
+  /* Accessibility: High contrast */
+  body.a11y-high-contrast {
+    filter: contrast(1.4);
   }
 
-  body.a11y-mode * {
-    transition-duration: 0.01ms !important;
+  /* Accessibility: Large pointer */
+  body.a11y-large-pointer,
+  body.a11y-large-pointer * {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 24 24'%3E%3Cpath fill='black' stroke='white' stroke-width='1' d='M5 3l14 8-6 2 4 8-3 1-4-8-5 4z'/%3E%3C/svg%3E") 4 4, auto !important;
+  }
+
+  /* Accessibility: Underline links */
+  body.a11y-underline-links a {
+    text-decoration: underline !important;
+    text-underline-offset: 4px !important;
+    text-decoration-thickness: 2px !important;
+  }
+
+  /* Accessibility: Pause animations */
+  body.a11y-pause-animations *,
+  body.a11y-pause-animations *::before,
+  body.a11y-pause-animations *::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 
-  body.a11y-mode :focus-visible {
+  /* Accessibility: Letter spacing */
+  body.a11y-letter-spacing {
+    letter-spacing: 0.05em;
+  }
+
+  /* Accessibility: Line height */
+  body.a11y-line-height {
+    line-height: 2.2;
+  }
+
+  /* Focus visible for accessibility */
+  body.a11y-high-contrast :focus-visible {
     outline: 3px solid hsl(var(--primary)) !important;
     outline-offset: 3px !important;
   }

@@ -1,5 +1,4 @@
 import { useState } from "react";
-
 import {
   Dialog,
   DialogContent,
@@ -7,16 +6,14 @@ import {
   DialogTitle,
   DialogDescription,
 } from "@/components/ui/dialog";
-import { useAccessibility } from "@/contexts/AccessibilityContext";
 
 const Footer = () => {
   const [disclaimerOpen, setDisclaimerOpen] = useState(false);
-  const { isA11yMode, toggleA11yMode } = useAccessibility();
 
   return (
     <>
       <footer className="py-6 bg-background border-t border-border">
-        <div className="container flex items-center justify-center gap-4 flex-wrap">
+        <div className="container flex items-center justify-center">
           <button
             onClick={() => setDisclaimerOpen(true)}
             className="text-sm text-muted-foreground hover:text-foreground transition-colors underline underline-offset-4"
@@ -24,38 +21,33 @@ const Footer = () => {
           >
             דיסקליימר
           </button>
-          <span className="text-border" aria-hidden="true">|</span>
-          <button
-            onClick={toggleA11yMode}
-            className="text-sm text-muted-foreground hover:text-foreground transition-colors underline underline-offset-4"
-            aria-label={isA11yMode ? "כבה מצב נגישות" : "הפעל מצב נגישות"}
-          >
-            {isA11yMode ? "נגישות ✓" : "נגישות"}
-          </button>
         </div>
       </footer>
 
       <Dialog open={disclaimerOpen} onOpenChange={setDisclaimerOpen}>
         <DialogContent className="max-w-lg max-h-[80vh] overflow-y-auto" dir="rtl">
           <DialogHeader>
-            <DialogTitle className="text-xl font-bold text-center">דיסקליימר</DialogTitle>
-            <DialogDescription className="sr-only">מידע משפטי חשוב</DialogDescription>
+            <DialogTitle className="text-xl font-bold text-center">דיסקליימר משפטי</DialogTitle>
+            <DialogDescription className="sr-only">מידע משפטי חשוב בנוגע לתוכן הדף</DialogDescription>
           </DialogHeader>
           <div className="space-y-4 text-sm text-foreground leading-relaxed pt-2">
             <p>
-              המידע המוצג בעמוד זה ובהדרכה הינו למטרות לימוד והעשרה בלבד ואינו מהווה ייעוץ השקעות, שיווק השקעות או תחליף לייעוץ אישי המותאם לצרכיו של כל אדם.
+              <strong>כללי:</strong> המידע המוצג בעמוד זה ובהדרכה הנלווית אליו הינו למטרות לימוד, העשרה ומידע כללי בלבד. אין בתוכן זה משום ייעוץ השקעות, שיווק השקעות, ייעוץ מס, ייעוץ פנסיוני, ייעוץ פיננסי, או תחליף לייעוץ אישי ומקצועי המותאם לנתוניו, צרכיו ומטרותיו של כל אדם.
             </p>
             <p>
-              כל פעולה בשוק ההון כרוכה בסיכון, והאחריות על קבלת החלטות השקעה היא על המשתמש בלבד.
+              <strong>סיכונים:</strong> פעילות בשוק ההון, לרבות רכישה ומכירה של ניירות ערך, מכשירים פיננסיים, מטבעות דיגיטליים ונגזרים, כרוכה בסיכונים משמעותיים, לרבות סיכון לאובדן מלא של הסכום המושקע. תשואות עבר אינן מהוות אינדיקציה לתשואות עתידיות.
             </p>
             <p>
-              אין לראות בתוכן זה כהמלצה לביצוע פעולה כלשהי בניירות ערך או במכשירים פיננסיים.
+              <strong>אחריות:</strong> כל החלטה בדבר ביצוע פעולה כלשהי בשוק ההון היא על אחריותו הבלעדית של המשתמש. בעל האתר ו/או מפעיליו אינם אחראים לכל נזק, הפסד, אובדן רווח או כל תוצאה אחרת הנובעים משימוש במידע המוצג.
             </p>
             <p>
-              ייתכן ולכותב יש אינטרס אישי בתוכן המוצג, לרבות קבלת הטבות מגורמים חיצוניים.
+              <strong>גילוי אינטרס:</strong> ייתכן ולבעל האתר קיים אינטרס אישי ו/או כלכלי בתוכן המוצג, לרבות קבלת עמלות, תגמולים או הטבות מגורמים שלישיים, כגון בתי השקעות, ברוקרים, ספקי שירותים פיננסיים ושותפים עסקיים.
             </p>
             <p>
-              לפני קבלת החלטות השקעה, מומלץ להתייעץ עם גורם מוסמך.
+              <strong>קישורים חיצוניים:</strong> האתר עשוי לכלול קישורים לאתרים חיצוניים ושירותים של צדדים שלישיים. בעל האתר אינו אחראי לתוכן, למדיניות הפרטיות או לפעולות של אתרים אלו.
+            </p>
+            <p>
+              <strong>המלצה:</strong> לפני קבלת כל החלטת השקעה, מומלץ להתייעץ עם יועץ השקעות מוסמך ובעל רישיון בהתאם לחוק הסדרת העיסוק בייעוץ השקעות, בשיווק השקעות ובניהול תיקי השקעות, התשנ״ה-1995.
             </p>
           </div>
         </DialogContent>
