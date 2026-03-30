@@ -26,6 +26,11 @@ const LeadFormSection = () => {
 
     setLoading(true);
     try {
+      const { error } = await supabase.from("leads").insert({
+        name: result.data.name,
+        phone: result.data.phone,
+      });
+      if (error) throw error;
       toast.success("הפרטים נשלחו בהצלחה! נחזור אליך בהקדם.");
       setName("");
       setPhone("");
