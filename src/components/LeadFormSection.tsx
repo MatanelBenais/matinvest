@@ -51,10 +51,10 @@ const LeadFormSection = () => {
             </div>
           </div>
           <h2 className="text-2xl font-bold text-foreground mb-3 text-center">
-            צריכים עזרה?
+            צריכים עזרה בהתחלה?
           </h2>
           <p className="text-muted-foreground text-center mb-8 leading-relaxed">
-            השאירו פרטים ואחזור אליכם לסייע
+            השאירו פרטים ואחזור אליכם בשמחה!
           </p>
 
           <form onSubmit={handleSubmit} className="space-y-4" noValidate>
