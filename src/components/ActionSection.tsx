@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Gift, Shield, GraduationCap, ArrowLeft, HelpCircle } from "lucide-react";
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 
 const benefits = [
   {
