@@ -2,6 +2,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { z } from "zod";
 import { toast } from "sonner";
+import { MessageCircle } from "lucide-react";
 
 const leadSchema = z.object({
   name: z.string().trim().min(2, "נא להזין שם מלא").max(100),
@@ -24,7 +25,6 @@ const LeadFormSection = () => {
 
     setLoading(true);
     try {
-      // TODO: Save to Lovable Cloud when enabled
       toast.success("הפרטים נשלחו בהצלחה! נחזור אליך בהקדם.");
       setName("");
       setPhone("");
@@ -36,22 +36,25 @@ const LeadFormSection = () => {
   };
 
   return (
-    <section className="py-16 md:py-20 bg-card">
+    <section className="py-16 md:py-24 bg-card">
       <div className="container max-w-md">
         <motion.div
-          className="bg-card rounded-2xl shadow-lg border border-border p-8 md:p-10"
+          className="bg-background rounded-2xl shadow-lg border border-border p-8 md:p-10"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
+          <div className="flex justify-center mb-4">
+            <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
+              <MessageCircle className="w-6 h-6 text-primary" aria-hidden="true" />
+            </div>
+          </div>
           <h2 className="text-2xl font-bold text-foreground mb-3 text-center">
-            צריכים עזרה בהתחלה?
+            צריכים עזרה?
           </h2>
           <p className="text-muted-foreground text-center mb-8 leading-relaxed">
-            אם יש לכם שאלות או שאתם רוצים עזרה בפתיחת החשבון,
-            <br />
-            אפשר להשאיר פרטים ואחזור אליכם.
+            השאירו פרטים ואחזור אליכם לסייע
           </p>
 
           <form onSubmit={handleSubmit} className="space-y-4" noValidate>
@@ -63,7 +66,7 @@ const LeadFormSection = () => {
                 placeholder="שם מלא"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full px-4 py-3 rounded-lg border border-border bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 transition"
+                className="w-full px-4 py-3 rounded-xl border border-border bg-card text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 transition"
                 autoComplete="name"
               />
             </div>
@@ -75,14 +78,14 @@ const LeadFormSection = () => {
                 placeholder="טלפון"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                className="w-full px-4 py-3 rounded-lg border border-border bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 transition"
+                className="w-full px-4 py-3 rounded-xl border border-border bg-card text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 transition"
                 autoComplete="tel"
               />
             </div>
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-primary text-primary-foreground py-3 rounded-lg text-lg font-semibold hover:opacity-90 transition-opacity disabled:opacity-50"
+              className="w-full bg-primary text-primary-foreground py-3.5 rounded-xl text-lg font-semibold hover:opacity-90 transition-opacity disabled:opacity-50 shadow-md"
               aria-label="שלח פרטים ליצירת קשר"
             >
               {loading ? "שולח..." : "שלח פרטים"}

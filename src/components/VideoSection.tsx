@@ -1,8 +1,16 @@
 import { motion } from "framer-motion";
+import { CheckCircle } from "lucide-react";
+
+const learningPoints = [
+  "מהו שוק ההון ואיך הוא עובד",
+  "מהן מניות, מדדים וקרנות סל",
+  "איך מתחילים להשקיע ואיפה נכון לעשות את זה",
+  "ואיך הכסף שלנו יכול לעבוד בשבילנו לאורך זמן",
+];
 
 const VideoSection = () => {
   return (
-    <section id="video-section" className="py-16 md:py-20 bg-card">
+    <section id="video-section" className="py-16 md:py-24 bg-card">
       <div className="container max-w-3xl">
         <motion.div
           className="text-center mb-10"
@@ -11,21 +19,31 @@ const VideoSection = () => {
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">
-            ​
+          <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-6">
+            בהדרכה נלמד:
           </h2>
-          <p className="text-muted-foreground text-lg leading-relaxed mb-4">
-            בהדרכה אדבר על:
-          </p>
-          <ul className="space-y-2 text-muted-foreground text-base" role="list">
-            <li>✓ מה זה מניה, מדד וקרנות</li>
-            <li>✓ הבדלים בין אפיקי השקעה</li>
-            <li>✓ מה היא אסטרטגיה מנצחת</li>
+          <ul className="space-y-3 text-right max-w-md mx-auto" role="list">
+            {learningPoints.map((point, i) => (
+              <motion.li
+                key={i}
+                className="flex items-center gap-3 text-foreground text-lg"
+                initial={{ opacity: 0, x: 20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1, duration: 0.4 }}
+              >
+                <CheckCircle className="w-5 h-5 text-accent flex-shrink-0" aria-hidden="true" />
+                <span>{point}</span>
+              </motion.li>
+            ))}
           </ul>
+          <p className="text-muted-foreground mt-6 text-base">
+            כל מה שצריך לדעת בדקות ספורות
+          </p>
         </motion.div>
 
         <motion.div
-          className="relative w-full rounded-xl overflow-hidden shadow-lg"
+          className="relative w-full rounded-2xl overflow-hidden shadow-xl border border-border"
           style={{ paddingBottom: "56.25%" }}
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
