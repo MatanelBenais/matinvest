@@ -11,8 +11,8 @@ const StorySection = () => {
           viewport={{ once: true }}
           transition={{ duration: 0.7 }}
         >
-          <p className="font-bold text-xl md:text-2xl text-foreground">
-            להשקיע בשוק ההון זה מסובך.
+          <p className="font-bold text-2xl md:text-2xl text-foreground">
+            "להשקיע בשוק ההון זה מסובך."
           </p>
           <p className="text-muted-foreground">
             גם אני האמנתי בזה במשך שנים.

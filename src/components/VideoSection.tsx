@@ -38,7 +38,7 @@ const VideoSection = () => {
             ))}
           </ul>
           <p className="text-muted-foreground mt-6 text-base">
-            כל מה שצריך לדעת בדקות ספורות
+            ​
           </p>
         </motion.div>
 
