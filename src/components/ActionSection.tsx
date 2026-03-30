@@ -38,11 +38,16 @@ const ActionSection = () => {
           </h2>
           <p className="text-muted-foreground text-lg leading-relaxed mb-10 inline-flex items-center justify-center gap-2">
             פתחו חשבון עצמאי וקבלו הטבות בלעדיות
-            <TooltipProvider delayDuration={200}>
-              <Tooltip>
+            <TooltipProvider delayDuration={0}>
+              <Tooltip open={undefined} defaultOpen={false}>
                 <TooltipTrigger asChild>
                   <button
                     type="button"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      const trigger = e.currentTarget;
+                      trigger.focus();
+                    }}
                     className="inline-flex items-center justify-center w-6 h-6 rounded-full border border-border bg-muted text-muted-foreground hover:bg-accent hover:text-accent-foreground transition-colors"
                     aria-label="מידע נוסף על ההטבות"
                   >
