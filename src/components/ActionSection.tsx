@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
-import { Gift, Shield, GraduationCap, ArrowLeft } from "lucide-react";
+import { Gift, Shield, GraduationCap, ArrowLeft, HelpCircle } from "lucide-react";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 
 const benefits = [
   {
@@ -35,8 +36,24 @@ const ActionSection = () => {
           <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-3">
             רוצים להתחיל?
           </h2>
-          <p className="text-muted-foreground text-lg leading-relaxed mb-10">
+          <p className="text-muted-foreground text-lg leading-relaxed mb-10 inline-flex items-center justify-center gap-2">
             פתחו חשבון עצמאי וקבלו הטבות בלעדיות
+            <TooltipProvider delayDuration={200}>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <button
+                    type="button"
+                    className="inline-flex items-center justify-center w-6 h-6 rounded-full border border-border bg-muted text-muted-foreground hover:bg-accent hover:text-accent-foreground transition-colors"
+                    aria-label="מידע נוסף על ההטבות"
+                  >
+                    <HelpCircle className="w-4 h-4" />
+                  </button>
+                </TooltipTrigger>
+                <TooltipContent side="top" className="max-w-xs text-center text-sm leading-relaxed">
+                  הטבות ההצטרפות משתנות מעת לעת. מומלץ להתעדכן באתר בית ההשקעות לפני פתיחת החשבון.
+                </TooltipContent>
+              </Tooltip>
+            </TooltipProvider>
           </p>
         </motion.div>
 
