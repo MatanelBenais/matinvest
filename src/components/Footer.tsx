@@ -1,4 +1,5 @@
 import { useState } from "react";
+import logo from "@/assets/yeda-zahav-logo.png.asset.json";
 import {
   Dialog,
   DialogContent,
@@ -12,11 +13,12 @@ const Footer = () => {
 
   return (
     <>
-      <footer className="py-6 bg-background border-t border-border">
-        <div className="container flex items-center justify-center">
+      <footer className="brand-footer py-7 bg-primary border-t border-primary">
+        <div className="container max-w-6xl flex items-center justify-between">
+          <img src={logo.url} alt="ידע זהב" width="64" height="64" />
           <button
             onClick={() => setDisclaimerOpen(true)}
-            className="text-sm text-muted-foreground hover:text-foreground transition-colors underline underline-offset-4"
+            className="text-sm text-primary-foreground/80 hover:text-primary-foreground transition-colors underline underline-offset-4"
             aria-label="פתח דיסקליימר משפטי"
           >
             דיסקליימר
@@ -25,7 +27,7 @@ const Footer = () => {
       </footer>
 
       <Dialog open={disclaimerOpen} onOpenChange={setDisclaimerOpen}>
-        <DialogContent className="max-w-lg max-h-[80vh] overflow-y-auto" dir="rtl">
+        <DialogContent className="max-w-lg max-h-[80vh] overflow-y-auto bg-background border-primary/30" dir="rtl">
           <DialogHeader>
             <DialogTitle className="text-xl font-bold text-center">דיסקליימר משפטי</DialogTitle>
             <DialogDescription className="sr-only">מידע משפטי חשוב בנוגע לתוכן הדף</DialogDescription>

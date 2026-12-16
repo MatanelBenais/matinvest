@@ -10,8 +10,8 @@ const learningPoints = [
 
 const VideoSection = () => {
   return (
-    <section id="video-section" className="py-16 md:py-24 bg-card">
-      <div className="container max-w-3xl">
+    <section id="video-section" className="brand-video py-16 md:py-24 bg-background">
+      <div className="container max-w-5xl">
         <motion.div
           className="text-center mb-10"
           initial={{ opacity: 0, y: 20 }}
@@ -19,20 +19,20 @@ const VideoSection = () => {
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-6">
+          <h2 className="text-3xl md:text-4xl font-extrabold text-primary mb-9">
             בהדרכה אדבר על:
           </h2>
-          <ul className="space-y-3 text-right max-w-md mx-auto" role="list">
+          <ul className="learning-grid text-right" role="list">
             {learningPoints.map((point, i) => (
               <motion.li
                 key={i}
-                className="flex items-center gap-3 text-foreground text-lg"
+                className="learning-note flex items-start gap-3 text-foreground text-base md:text-lg"
                 initial={{ opacity: 0, x: 20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1, duration: 0.4 }}
               >
-                <CheckCircle className="w-5 h-5 text-accent flex-shrink-0" aria-hidden="true" />
+                <CheckCircle className="w-5 h-5 text-primary flex-shrink-0 mt-1" aria-hidden="true" />
                 <span>{point}</span>
               </motion.li>
             ))}
@@ -43,7 +43,7 @@ const VideoSection = () => {
         </motion.div>
 
         <motion.div
-          className="relative w-full rounded-2xl overflow-hidden shadow-xl border border-border"
+          className="video-paper relative w-full overflow-hidden border border-primary/30"
           style={{ paddingBottom: "56.25%" }}
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}

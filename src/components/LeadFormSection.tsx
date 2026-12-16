@@ -42,21 +42,21 @@ const LeadFormSection = () => {
   };
 
   return (
-    <section className="py-16 md:py-24 bg-card">
-      <div className="container max-w-md">
+    <section className="brand-form py-16 md:py-24 bg-background">
+      <div className="container max-w-xl">
         <motion.div
-          className="bg-background rounded-2xl shadow-lg border border-border p-8 md:p-10"
+          className="form-paper bg-card border border-border p-8 md:p-12"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
           <div className="flex justify-center mb-4">
-            <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
+            <div className="w-14 h-14 sketch-icon flex items-center justify-center">
               <MessageCircle className="w-6 h-6 text-primary" aria-hidden="true" />
             </div>
           </div>
-          <h2 className="text-2xl font-bold text-foreground mb-3 text-center">
+          <h2 className="text-3xl font-extrabold text-primary mb-3 text-center">
             צריכים עזרה בהתחלה?
           </h2>
           <p className="text-muted-foreground text-center mb-8 leading-relaxed">
@@ -72,7 +72,7 @@ const LeadFormSection = () => {
                 placeholder="שם מלא"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full px-4 py-3 rounded-xl border border-border bg-card text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 transition text-right"
+                className="brand-input w-full text-right"
                 autoComplete="name"
               />
             </div>
@@ -84,14 +84,14 @@ const LeadFormSection = () => {
                 placeholder="טלפון"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                className="w-full px-4 py-3 rounded-xl border border-border bg-card text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 transition text-right"
+                className="brand-input w-full text-right"
                 autoComplete="tel"
               />
             </div>
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-primary text-primary-foreground py-3.5 rounded-xl text-lg font-semibold hover:opacity-90 transition-opacity disabled:opacity-50 shadow-md"
+              className="brand-button w-full disabled:opacity-50"
               aria-label="שלח פרטים ליצירת קשר"
             >
               {loading ? "שולח..." : "שלח פרטים"}
