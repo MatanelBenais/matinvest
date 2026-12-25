@@ -11,15 +11,15 @@ const HeroSection = () => {
   return (
     <section className="brand-hero bg-background overflow-hidden relative">
       <div className="container max-w-6xl pt-6 pb-16 md:pb-24">
-        <div className="brand-masthead"><img src={logo.url} alt="ידע זהב" width="88" height="88" /></div>
         <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
           {/* Text Content */}
           <motion.div
-            className="text-center md:text-right order-1"
+            className="min-w-0 text-center md:text-right order-1"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: "easeOut" }}
           >
+            <div className="brand-masthead"><img src={logo.url} alt="ידע זהב" width="88" height="88" /></div>
             <h1 className="brand-headline font-extrabold text-primary mb-7">
               לא צריך להבין
               <br />
@@ -55,7 +55,7 @@ const HeroSection = () => {
 
           {/* Stock Chart Illustration */}
           <motion.div
-            className="order-2 flex justify-center sketch-stage"
+            className="min-w-0 order-2 flex justify-center sketch-stage"
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, delay: 0.2 }}
